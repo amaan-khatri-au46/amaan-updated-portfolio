@@ -2,22 +2,23 @@
 # ==========================================
 # Dependencies
 # ==========================================
-node_modules/
-.pnp
-.pnp.js
-.pnp.cjs
-.yarn/install-state.gz
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
 # ==========================================
-# Production & Build Output
+# Next.js
 # ==========================================
-dist/
-dist-ssr/
-build/
-out/
-.next/
-.output/
-storybook-static/
+/.next/
+/out/
+/build/
+/dist/
+next-env.d.ts
 *.tsbuildinfo
 
 # ==========================================
@@ -27,7 +28,6 @@ storybook-static/
 .env.*
 !.env.example
 !.env.template
-*.local
 *.pem
 *.key
 *.p12
@@ -36,7 +36,27 @@ secrets/
 credentials.json
 
 # ==========================================
-# Logs
+# Vercel & Deployment
+# ==========================================
+.vercel/
+.netlify/
+.output/
+.wrangler/
+
+# ==========================================
+# Testing & Coverage
+# ==========================================
+/coverage/
+/.nyc_output/
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/cypress/screenshots/
+/cypress/videos/
+/cypress/downloads/
+
+# ==========================================
+# Debug & Log Files
 # ==========================================
 logs/
 *.log
@@ -47,34 +67,34 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # ==========================================
-# Testing & Coverage
-# ==========================================
-coverage/
-.nyc_output/
-test-results/
-playwright-report/
-playwright/.cache/
-cypress/screenshots/
-cypress/videos/
-cypress/downloads/
-
-# ==========================================
-# Cache & Temporary Files
+# Cache
 # ==========================================
 .cache/
-.vite/
-.parcel-cache/
 .turbo/
+.npm/
 .eslintcache
 .stylelintcache
-.npm/
-.temp/
-.tmp/
+.swc/
+.parcel-cache/
+
+# ==========================================
+# Storybook
+# ==========================================
+storybook-static/
+
+# ==========================================
+# Temporary Files
+# ==========================================
 temp/
 tmp/
+.temp/
+.tmp/
 *.tmp
 *.swp
 *.swo
+*.bak
+*.pid
+*.pid.lock
 
 # ==========================================
 # VS Code
@@ -87,16 +107,12 @@ tmp/
 # IDE & Editor Files
 # ==========================================
 .idea/
+.history/
 *.iml
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
-*.sw?
-.history/
-.project
-.classpath
-.settings/
 
 # ==========================================
 # macOS
@@ -119,22 +135,6 @@ Desktop.ini
 $RECYCLE.BIN/
 
 # ==========================================
-# Deployment
-# ==========================================
-.vercel/
-.netlify/
-.firebase/
-.wrangler/
-
-# ==========================================
 # Package Archives
 # ==========================================
 *.tgz
-
-# ==========================================
-# Runtime Files
-# ==========================================
-*.pid
-*.pid.lock
-*.seed
-.pids/
