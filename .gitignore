@@ -1,0 +1,140 @@
+
+# ==========================================
+# Dependencies
+# ==========================================
+node_modules/
+.pnp
+.pnp.js
+.pnp.cjs
+.yarn/install-state.gz
+
+# ==========================================
+# Production & Build Output
+# ==========================================
+dist/
+dist-ssr/
+build/
+out/
+.next/
+.output/
+storybook-static/
+*.tsbuildinfo
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.template
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials.json
+
+# ==========================================
+# Logs
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# Testing & Coverage
+# ==========================================
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+playwright/.cache/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# ==========================================
+# Cache & Temporary Files
+# ==========================================
+.cache/
+.vite/
+.parcel-cache/
+.turbo/
+.eslintcache
+.stylelintcache
+.npm/
+.temp/
+.tmp/
+temp/
+tmp/
+*.tmp
+*.swp
+*.swo
+
+# ==========================================
+# VS Code
+# ==========================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ==========================================
+# IDE & Editor Files
+# ==========================================
+.idea/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.history/
+.project
+.classpath
+.settings/
+
+# ==========================================
+# macOS
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# ==========================================
+# Windows
+# ==========================================
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# Deployment
+# ==========================================
+.vercel/
+.netlify/
+.firebase/
+.wrangler/
+
+# ==========================================
+# Package Archives
+# ==========================================
+*.tgz
+
+# ==========================================
+# Runtime Files
+# ==========================================
+*.pid
+*.pid.lock
+*.seed
+.pids/
