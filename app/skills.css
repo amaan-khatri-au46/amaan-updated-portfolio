@@ -1,0 +1,213 @@
+.skills {
+  overflow: clip;
+  background: radial-gradient(ellipse at 35% 50%, #0b1a29, transparent 63%), #030509;
+  color: #e4f5ff;
+  padding: clamp(68px, 10vw, 145px) 0 clamp(75px, 11vw, 160px);
+}
+
+.skills__inner { max-width: 1320px; }
+
+.skills__header h2 {
+  margin: 0;
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -.075em;
+  line-height: .9;
+}
+
+.skills__header .portfolio__label { margin-bottom: 18px; }
+
+.skills__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(255px, 1fr);
+  align-items: center;
+  gap: clamp(12px, 4vw, 65px);
+  margin-top: clamp(6px, 2vw, 30px);
+}
+
+.skills-map {
+  position: relative;
+  min-width: 0;
+  height: clamp(370px, 47vw, 575px);
+  isolation: isolate;
+}
+
+.skills-map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse at center, #000 48%, transparent 92%);
+  pointer-events: none;
+}
+
+.skills-map__node {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -14px);
+  min-width: 48px;
+  min-height: 54px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  margin: 0;
+  padding: 8px 5px 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #c6def0;
+  font: 600 clamp(.71rem, 1.1vw, .91rem)/1 Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.skills-map__star {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid #c6ecff;
+  background: #7bc6f8;
+  box-shadow: 0 0 10px 2px #6ccaff74, 0 0 24px 5px #579be23b;
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.skills-map__label {
+  padding: 4px 7px;
+  border-radius: 12px;
+  background: #08121edb;
+}
+
+.skills-map__node:hover, .skills-map__node:focus-visible, .skills-map__node[aria-pressed="true"] {
+  z-index: 2;
+  color: #fff2dc;
+}
+
+.skills-map__node:hover .skills-map__star,
+.skills-map__node:focus-visible .skills-map__star,
+.skills-map__node[aria-pressed="true"] .skills-map__star {
+  transform: scale(1.35);
+  background: #ffcb8f;
+  border-color: #fff0d7;
+  box-shadow: 0 0 9px 3px #ffb56bd0, 0 0 25px 9px #e3a37546;
+}
+
+.skills-map__node:focus-visible { outline: 2px solid #9dd8ff; outline-offset: 2px; }
+
+.skills-detail {
+  min-height: 295px;
+  padding: 23px 0 0 clamp(18px, 3vw, 43px);
+  border-left: 1px solid #31516f;
+  align-self: center;
+}
+
+.skills-detail__content { animation: skill-reveal .36s ease-out both; }
+@keyframes skill-reveal { from { opacity: 0; transform: translateY(8px); } }
+
+.skills-detail h3 {
+  max-width: 15ch;
+  margin: 0;
+  color: #e2f4ff;
+  font-size: clamp(1.85rem, 3.5vw, 3.55rem);
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.skills-detail p {
+  max-width: 38ch;
+  margin: 16px 0 21px;
+  color: #afc4d7;
+  line-height: 1.55;
+}
+
+.skills-detail ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: #a8d9ff;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+.skills-detail li { margin-right: 13px; }
+.skills-detail li::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 7px 3px 0; background: #ffbd83; border-radius: 50%; }
+
+@media (max-width: 740px) {
+  .skills__layout { display: block; }
+  .skills-map { height: clamp(330px, 95vw, 515px); }
+  .skills-detail { min-height: 255px; border-left: 0; border-top: 1px solid #31516f; padding: 24px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-map__star { transition: none; }
+  .skills-detail__content { animation: none; }
+}
+
+/* The project particle canvas continues into the constellation behind this section. */
+.skills { background: linear-gradient(180deg, transparent, #1022362e 62%, transparent); }
+
+.skills__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+}
+
+.skills__header h2 { font-size: clamp(3.35rem, 7.9vw, 7.4rem); }
+.skills__header p { color: #b1c6d9; max-width: 29ch; margin: 0 0 3px; line-height: 1.5; }
+.skills__layout { margin-top: clamp(28px, 4vw, 55px); }
+.skills-map { height: clamp(345px, 44vw, 525px); }
+.skills-map canvas { mask-image: none; }
+.skills-map__label { background: #0a1422ed; }
+
+.skills-detail {
+  min-height: 310px;
+  padding: 24px 0 0;
+  border-left: 0;
+  border-top: 1px solid #426079;
+}
+
+.skills-detail h3 { font-size: clamp(1.85rem, 3.2vw, 3.2rem); }
+.skills-detail ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 15px; row-gap: 0; }
+.skills-detail li { margin: 0; padding: 9px 0; border-bottom: 1px solid #33516c70; }
+
+@media (max-width: 740px) {
+  .skills-map { height: clamp(305px, 88vw, 460px); }
+  .skills-detail { min-height: 290px; }
+}
+
+.skills {
+  background: linear-gradient(180deg, transparent, #02050ab0 36%, #02060b90 74%, transparent);
+}
+
+.skills__playback {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+}
+
+.skills__playback button {
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid #42627f;
+  border-radius: 4px;
+  background: #09121d;
+  color: #d1eaff;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.skills__playback button:hover { background: #14253a; }
+.skills__playback button:focus-visible { outline: 2px solid #9dd8ff; outline-offset: 3px; }
+.skills-map__node { color: #d9eeff; }
+.skills-map__label { background: #070e19f7; }
+.skills-map__node[aria-pressed="true"] .skills-map__label {
+  background: #261b14;
+  box-shadow: 0 0 0 1px #a66d45;
+}
