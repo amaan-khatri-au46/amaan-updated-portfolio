@@ -145,3 +145,4 @@ $RECYCLE.BIN/
 /out/
 /node_modules/
 /.vercel/
+.vercel
