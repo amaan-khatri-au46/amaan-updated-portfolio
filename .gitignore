@@ -11,7 +11,7 @@
 !.yarn/releases
 !.yarn/versions
 
-# ==========================================
+# ===========================================
 # Next.js
 # ==========================================
 /.next/
@@ -138,3 +138,10 @@ $RECYCLE.BIN/
 # Package Archives
 # ==========================================
 *.tgz
+
+# Next.js generated files
+/.next-dev/
+/.next/
+/out/
+/node_modules/
+/.vercel/
