@@ -1,8 +1,9 @@
 import { BufferAttribute, BufferGeometry } from "three";
+import type { GlassParticleOrigin } from "../portfolio/glass-shatter";
 
 export const TEXT_WIDTH = 11;
 
-export function makeParticleGeometry(text: string, count: number) {
+export function makeParticleGeometry(text: string, count: number, origins?: readonly GlassParticleOrigin[]) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("Text mask could not be created");
@@ -35,6 +36,7 @@ export function makeParticleGeometry(text: string, count: number) {
   }
 
   const targets = new Float32Array(count * 3);
+  const glassOrigin = new Float32Array(count * 3);
   const scatter = new Float32Array(count * 3);
   const traits = new Float32Array(count * 4);
   const unit = TEXT_WIDTH / width;
@@ -61,10 +63,17 @@ export function makeParticleGeometry(text: string, count: number) {
     targets[j + 1] = (canvas.height / 2 - Math.floor(cell / stride) - random()) * unit;
     targets[j + 2] = (random() - 0.5) * 0.30;
     traits.set([seed, random(), kind, Number(edge)], k);
+    if (origins?.length) {
+      const origin = origins[Math.floor(seed * origins.length)];
+      glassOrigin[j] = origin.x + scatter[j] * .014;
+      glassOrigin[j + 1] = origin.y + scatter[j + 1] * .026;
+      glassOrigin[j + 2] = scatter[j + 2] * .14;
+    }
   }
 
   return new BufferGeometry()
     .setAttribute("position", new BufferAttribute(targets, 3))
+    .setAttribute("aGlassOrigin", new BufferAttribute(glassOrigin, 3))
     .setAttribute("aScatter", new BufferAttribute(scatter, 3))
     .setAttribute("aTraits", new BufferAttribute(traits, 4));
 }

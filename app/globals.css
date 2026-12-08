@@ -50,17 +50,12 @@ body { margin: 0; }
   mix-blend-mode: screen;
 }
 
-/* Keep normal startup focused on the scattered field, with a timed text fallback. */
 @media (prefers-reduced-motion: no-preference) {
   .particle-hero[data-rendered="false"][data-failed="false"] .particle-hero__title {
-    animation: reveal-fallback 1ms step-end 900ms both;
+    opacity: 0;
   }
 }
 
-@keyframes reveal-fallback {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
 .portfolio {
   --ink: #030509;
@@ -406,4 +401,45 @@ body { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .portfolio-header, .portfolio-header a { transition: none; }
+}
+
+.glass-shatter {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-intro, .hero-welcome {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.hero-intro {
+  z-index: 2;
+  background:
+    linear-gradient(138deg, transparent 22%, #a3c9f018 37%, #d6eeff16 43%, transparent 53%),
+    radial-gradient(ellipse at 50% 48%, #142b3d, #060d15 48%, #030509 75%);
+  box-shadow: inset 0 0 0 1px #b3d8f21c, inset 0 0 70px #83b4d912;
+  transition: opacity 600ms ease-out;
+}
+.hero-intro[data-breaking="true"] { opacity: 0; }
+.hero-welcome p {
+  margin: 0;
+  color: #b6d9ec;
+  font: 600 clamp(.65rem, 1.5vw, .85rem)/1.4 Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.hero-welcome { z-index: 1; grid-template-rows: 1fr 1fr; align-items: end; padding: 0 16px 0; }
+.hero-welcome p:first-child { color: #9edcff; letter-spacing: .24em; transform: translateY(clamp(-94px, -8vw, -40px)); }
+.hero-welcome p:last-child { align-self: start; text-transform: none; letter-spacing: .025em; font-weight: 400; font-size: clamp(.85rem, 1.7vw, 1rem); transform: translateY(clamp(40px, 8vw, 94px)); }
+.hero-static-title { position: absolute; inset: 40% 16px auto; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro { transition: none; }
 }

@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 
+import type { GlassParticleOrigin } from "../portfolio/glass-shatter";
+
 const ParticleScene = dynamic(() => import("./ParticleScene"), { ssr: false });
 
 class SceneBoundary extends Component<
@@ -24,10 +26,12 @@ class SceneBoundary extends Component<
   }
 }
 
-export function ParticleHero({ name, departure, replay, onFormationComplete }: {
+export function ParticleHero({ name, departure, replay, opening = false, glassOrigins, onFormationComplete }: {
   name: string;
   departure?: RefObject<number>;
   replay: { revision: number; waiting: boolean };
+  opening?: boolean;
+  glassOrigins?: readonly GlassParticleOrigin[];
   onFormationComplete: () => void;
 }) {
   const root = useRef<HTMLElement>(null);
@@ -59,6 +63,9 @@ export function ParticleHero({ name, departure, replay, onFormationComplete }: {
   return (
     <section ref={root} aria-label={name} className="particle-hero" data-rendered={rendered && !failed} data-failed={failed}>
       <h1 className="particle-hero__title">{name}</h1>
+      <noscript>
+        <style>{".particle-hero[data-rendered='false'][data-failed='false'] .particle-hero__title { opacity: 1; }"}</style>
+      </noscript>
       {motion !== null && !failed && (
         <div className="particle-hero__canvas" aria-hidden="true">
           <SceneBoundary onFailure={showFallback}>
@@ -68,6 +75,8 @@ export function ParticleHero({ name, departure, replay, onFormationComplete }: {
               visible={visible}
               motion={motion}
               replay={replay}
+              opening={opening}
+              glassOrigins={glassOrigins}
               onFormationComplete={onFormationComplete}
               onReady={() => setRendered(true)}
               onFailure={showFallback}

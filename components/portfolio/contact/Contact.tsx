@@ -1,4 +1,4 @@
-const email = "kurehiamaan91@gmail.com";
+import { contact } from "./contact-data";
 
 export function Contact() {
   return (
@@ -12,16 +12,16 @@ export function Contact() {
             engineering challenges and collaborating with ambitious teams worldwide.
           </p>
           <div className="contact__direct">
-            <a className="contact__email" href={`mailto:${email}`}>{email}</a>
-            <a className="contact__phone" href="tel:+919106822086">+91 91068 22086</a>
+            <a className="contact__email" href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a className="contact__phone" href={contact.phoneUrl}>{contact.phone}</a>
           </div>
         </div>
         <footer className="contact__footer">
-          <p>Gujarat, India</p>
+          <p>{contact.location}</p>
           <nav aria-label="Contact and résumé">
-            <a href="https://www.linkedin.com/in/amaan-khatri-ab2b42266/">LinkedIn</a>
-            <a href="https://github.com/amaan-khatri-au46">GitHub</a>
-            <a href="/amaan-khatri-resume.pdf" download>Download résumé</a>
+            <a href={contact.linkedin}>LinkedIn</a>
+            <a href={contact.github}>GitHub</a>
+            <a href={contact.resume} download>Download résumé</a>
           </nav>
           <a className="contact__top" href="#top">Back to top</a>
         </footer>

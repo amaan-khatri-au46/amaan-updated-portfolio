@@ -1,6 +1,7 @@
 export const vertexShader = /* glsl */ `
 uniform float uTime;
 uniform float uFormation;
+uniform float uGlassIntro;
 uniform float uDeparture;
 uniform vec2 uMouse;
 uniform float uInteraction;
@@ -9,6 +10,7 @@ uniform float uCompact;
 uniform vec2 uBounds;
 
 attribute vec3 aScatter;
+attribute vec3 aGlassOrigin;
 attribute vec4 aTraits;
 varying vec3 vColor;
 varying float vEnergy;
@@ -43,7 +45,9 @@ void main() {
   float kind = aTraits.z;
   float phase = seed * 6.2831853;
   float t = uTime;
-  float p = smoothstep(tone * 0.33, 0.74 + seed * 0.26, uFormation);
+  float start = tone * mix(0.33, 0.20, uGlassIntro);
+  float end = mix(0.74 + seed * 0.26, 0.84 + seed * 0.16, uGlassIntro);
+  float p = smoothstep(start, end, uFormation);
   float drift = noise(position * vec3(1.56, 3.2, 6.0) + vec3(t * 0.21, 0.0, -t * 0.14));
 
   vec3 origin = aScatter;
@@ -52,6 +56,10 @@ void main() {
   origin.y *= mix(1.0, 0.67, p);
   vec3 ribbon = vec3(sin(origin.y * 0.72 + t + phase), cos(origin.x * 0.4 + t * 0.71), sin(origin.x * 0.31 - t * 0.82));
   origin += ribbon * (0.35 + 1.35 * sin(p * 3.14159));
+
+  vec3 glassOrigin = vec3(aGlassOrigin.xy * uBounds * vec2(0.78125, 0.6944444), aGlassOrigin.z);
+  glassOrigin += ribbon * (0.09 + 0.35 * sin(p * 3.14159));
+  origin = mix(origin, glassOrigin, uGlassIntro);
 
   vec3 target = position;
   float orbit = mix(0.018, 0.057, aTraits.w) + drift * 0.025;

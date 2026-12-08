@@ -7,10 +7,13 @@ import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "rea
 import { AdditiveBlending, MathUtils, Plane, Raycaster, Vector2, Vector3, type ShaderMaterialParameters } from "three";
 import { makeParticleGeometry, TEXT_WIDTH } from "./geometry";
 import { fragmentShader, vertexShader } from "./shaders";
+import type { GlassParticleOrigin } from "../portfolio/glass-shatter";
 
 type SceneProps = {
   name: string;
   motion: boolean;
+  opening: boolean;
+  glassOrigins?: readonly GlassParticleOrigin[];
   replay: { revision: number; waiting: boolean };
   visible: boolean;
   departure?: RefObject<number>;
@@ -40,15 +43,16 @@ function followSpring(position: number, velocity: number, target: number, dt: nu
   ] as const;
 }
 
-function ParticleField({ name, motion, replay, departure, onReady, onFormationComplete, onFailure, quality }: SceneProps & {
+function ParticleField({ name, motion, replay, opening, glassOrigins, departure, onReady, onFormationComplete, onFailure, quality }: SceneProps & {
   quality: ReturnType<typeof getQuality>;
 }) {
   const { gl, camera, viewport, size, invalidate, setDpr } = useThree();
-  const geometry = useMemo(() => makeParticleGeometry(name, quality.count), [name, quality.count]);
+  const geometry = useMemo(() => makeParticleGeometry(name, quality.count, glassOrigins), [name, quality.count, glassOrigins]);
   const uniforms = useMemo(() => ({
     uTime: { value: 0 },
     uDeparture: { value: 0 },
     uFormation: { value: 0 },
+    uGlassIntro: { value: 0 },
     uMouse: { value: new Vector2() },
     uInteraction: { value: 0 },
     uDpr: { value: 1 },
@@ -106,6 +110,8 @@ function ParticleField({ name, motion, replay, departure, onReady, onFormationCo
 
   useLayoutEffect(() => {
     const formation = uniforms.uFormation;
+    const fromGlass = Boolean(motion && replay.revision === 0 && glassOrigins?.length);
+    uniforms.uGlassIntro.value = Number(fromGlass);
     const reveal = requestAnimationFrame(() => callbacks.current.onReady());
     if (!motion) {
       formation.value = 1;
@@ -119,25 +125,25 @@ function ParticleField({ name, motion, replay, departure, onReady, onFormationCo
     }
 
     formation.value = 0;
-    if (replay.waiting) {
+    if (opening || replay.waiting) {
       invalidate();
       return () => cancelAnimationFrame(reveal);
     }
 
     const tween = gsap.to(formation, {
       value: 1,
-      duration: 4,
-      ease: "sine.inOut",
+      duration: fromGlass ? 3.1 : 4,
+      ease: fromGlass ? "none" : "sine.inOut",
       onComplete: () => callbacks.current.onFormationComplete(),
     });
     return () => {
       cancelAnimationFrame(reveal);
       tween.kill();
     };
-  }, [camera, invalidate, motion, replay, uniforms]);
+  }, [camera, glassOrigins, invalidate, motion, opening, replay, uniforms]);
 
   const viewAtCenter = viewport.getCurrentViewport(camera, [0, 0, 0]);
-  const widthFraction = size.width < 720 ? 0.89 : 0.81;
+  const widthFraction = size.width < 720 ? 0.83 : 0.72;
   const scale = Math.min(viewAtCenter.width * widthFraction, viewAtCenter.height * 2.25) / TEXT_WIDTH;
 
   const compact = size.width <= 720;

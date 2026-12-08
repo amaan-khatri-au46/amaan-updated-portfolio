@@ -6,10 +6,74 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { ParticleHero } from "../particle-hero/ParticleHero";
 import { PortfolioHeader } from "./PortfolioHeader";
 import { achievements } from "./about-content";
+import type { GlassParticleOrigin } from "./glass-shatter";
 
 export function ScrollStory({ children }: { children: ReactNode }) {
   const story = useRef<HTMLElement>(null);
   const departure = useRef(0);
+  const [entered, setEntered] = useState(false);
+  const [breaking, setBreaking] = useState(false);
+  const [glassOrigins, setGlassOrigins] = useState<readonly GlassParticleOrigin[]>();
+  const glassSound = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sound = glassSound.current;
+    let active = true;
+    let dispose: (() => void) | undefined;
+
+    function reveal() {
+      if (!active) return;
+      active = false;
+      dispose?.();
+      setEntered(true);
+    }
+
+    if (preference.matches || window.scrollY > 64) {
+      reveal();
+      return;
+    }
+
+    const opening = window.setTimeout(async () => {
+      try {
+        const { playGlassShatter } = await import("./glass-shatter");
+        if (!active) return;
+
+        const glass = playGlassShatter(
+          { x: window.innerWidth * .5, y: window.innerHeight * .48 },
+          () => {
+            setBreaking(true);
+            if (sound) {
+              sound.volume = .46;
+              void sound.play().catch(() => {});
+            }
+          },
+          reveal,
+        );
+        if (!glass) {
+          reveal();
+          return;
+        }
+        dispose = glass.dispose;
+        setGlassOrigins(glass.origins);
+      } catch {
+        reveal();
+      }
+    }, 180);
+
+    const onMotionChange = () => { if (preference.matches) reveal(); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") reveal(); };
+    preference.addEventListener("change", onMotionChange);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      active = false;
+      window.clearTimeout(opening);
+      dispose?.();
+      sound?.pause();
+      preference.removeEventListener("change", onMotionChange);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
   const [headerVisible, setHeaderVisible] = useState(false);
   const [heroReplay, setHeroReplay] = useState({ revision: 0, waiting: false });
   const showHeader = useCallback(() => setHeaderVisible(true), []);
@@ -102,11 +166,26 @@ export function ScrollStory({ children }: { children: ReactNode }) {
       }} />
       <div className="hero-exit">
         <div className="hero-exit__stage">
-          <ParticleHero name="Amaan Khatri" departure={departure} replay={heroReplay} onFormationComplete={showHeader} />
+          {(entered || glassOrigins) && (
+            <ParticleHero name="Amaan Khatri" departure={departure} replay={heroReplay} opening={!entered}
+              glassOrigins={glassOrigins} onFormationComplete={showHeader} />
+          )}
+          {entered && (
+            <div className="hero-welcome" aria-label="Welcome to Amaan Khatri’s portfolio">
+              <p>Welcome to the Frontend</p>
+              <p>Building fast, thoughtful interfaces for the web.</p>
+            </div>
+          )}
           <div className="hero-exit__curtain" aria-hidden="true" />
           <a className="hero-exit__link" href="#about">
             About <span aria-hidden="true" />
           </a>
+          <audio ref={glassSound} src="/glass-break.wav" preload="auto" aria-hidden="true" />
+          {!entered && <div className="hero-intro" data-breaking={breaking} aria-hidden="true" />}
+          <noscript>
+            <style>{".hero-intro { display: none; }"}</style>
+            <h1 className="hero-static-title">Welcome to Amaan Khatri’s portfolio</h1>
+          </noscript>
         </div>
       </div>
       {children}
